@@ -85,14 +85,80 @@ sets the style that the window will use during the slideshow to the provided [sf
 - `getSlides()`  
 returns a reference to the vector of Slides that will be used for the slideshow. This allows direct access to the Slides. Manipulating these slides will affect the actual slides used.
 
+## Simple Example (Standard)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SlideSplash.hpp>
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode(960, 540), "Slide Splash");
+    const std::vector<std::string> filenames
+    {
+        "images/landscape-1436382_1920.jpg",
+        "images/cat-1455468_1920.jpg",
+        "images/mountain-1209533_1920.jpg",
+        "images/binary-1282366_1920.jpg",
+        "images/piano-1396970_1920.jpg",
+        "images/adler-62588_1920.jpg",
+        "images/street-1209401_1920.jpg",
+        "images/tiger-165039_1280.jpg",
+        "images/sea-1209607_1920.jpg"
+    };
+    SlideSplash slideSplash(window);
+    if (!slideSplash.addImages(filenames))
+        return EXIT_FAILURE;
+    slideSplash.play();
+    return EXIT_SUCCESS;
+}
+```
+## Simple Example (Window)
+```c++
+#include <SFML/Graphics.hpp>
+#include <SlideSplashWindow.hpp>
+int main()
+{
+    const std::vector<std::string> filenames
+    {
+        "images/landscape-1436382_1920.jpg",
+        "images/cat-1455468_1920.jpg",
+        "images/mountain-1209533_1920.jpg",
+        "images/binary-1282366_1920.jpg",
+        "images/piano-1396970_1920.jpg",
+        "images/adler-62588_1920.jpg",
+        "images/street-1209401_1920.jpg",
+        "images/tiger-165039_1280.jpg",
+        "images/sea-1209607_1920.jpg"
+    };
+    SlideSplashWindow slideSplashWindow({ 960, 540 }, "Slide Splash Window", sf::Style::None);
+    if (!slideSplashWindow.addImages(filenames))
+        return EXIT_FAILURE;
+    slideSplashWindow.play();
+    return EXIT_SUCCESS;
+}
+```
+Note: the images for these examples are available, along with more examples, in [the examples folder](https://github.com/Hapaxia/SlideSplash/tree/master/examples), although you can use your own images.
+
 ## Note
 <sup>
-Selba Ward is published under the zlib [licence][Licence].  
-These objects require C++ and [SFML] version 2.  
-C++11 is required.
+Slide Splash is published under the zlib [licence][Licence].  
+It requires C++11 and [SFML] version 2.
 </sup>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 [SFML]: http://sfml-dev.org
+[Licence]: https://github.com/Hapaxia/SlideSplash/blob/master/LICENSE.txt
 [sf::RenderWindow]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1RenderWindow.php
 [sf::Texture]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Texture.php
 [sf::Time]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Time.php
@@ -101,3 +167,5 @@ C++11 is required.
 [sf::Vector2u]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Vector2.php
 [sf::Uint32]: http://www.sfml-dev.org/documentation/2.3/classsf_1_1Utf_3_0132_01_4.php
 [sf::Style]: http://www.sfml-dev.org/tutorials/2.3/window-window.php#opening-a-window
+
+<sub>(SlideSplash v1.2)</sub>
